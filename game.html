@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>اللعبة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="back-btn" onclick="goBack()">
+  ⬅ رجوع
+</button>
+
+<h1 id="title"></h1>
+
+<div id="gameContainer"></div>
+
+<p id="desc"></p>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+fetch("games.json")
+  .then(response => response.json())
+  .then(data => {
+    const game = data.find(g => g.id == id);
+
+    if (game) {
+      document.getElementById("title").innerText = game.title;
+      document.getElementById("desc").innerText = game.description;
+
+      document.getElementById("gameContainer").innerHTML = `
+        <div class="iframe-wrapper">
+          <iframe src="${game.iframe}" frameborder="0" allowfullscreen></iframe>
+        </div>
+      `;
+    }
+  });
+
+function goBack() {
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

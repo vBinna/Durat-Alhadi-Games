@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الألعاب</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🎮 الألعاب</h1>
+
+<div class="games-container" id="games"></div>
+
+<script>
+fetch("games.json")
+  .then(response => response.json())
+  .then(data => {
+    const container = document.getElementById("games");
+
+    data.forEach(game => {
+      const card = `
+        <a href="game.html?id=${game.id}" class="game-card">
+          <img src="${game.image}" alt="${game.title}">
+          <p>${game.title}</p>
+        </a>
+      `;
+      container.innerHTML += card;
+    });
+  })
+  .catch(error => {
+    console.error("Error loading games:", error);
+  });
+</script>
+
+</body>
+</html>
